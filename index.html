@@ -383,36 +383,72 @@
       `;
     }
 
-    // القصاصات الملونة المدمجة
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    // const confettiCanvas = document.getElementById("confetti-canvas");
+const confettiCtx = confettiCanvas.getContext("2d");
+let confettiList = [];
+let animationRunning = false;
 
-    function launchConfetti() {
-      const colors = ['#ff6b9d', '#ffd6e7', '#ffd700', '#e040fb', '#ffffff'];
-      for (let i = 0; i < 120; i++) {
-        particles.push({
-          x: canvas.width / 2, y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 0.7) * 16,
-          size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)], alpha: 1
-        });
-      }
+function updateCanvasSize() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", updateCanvasSize);
+updateCanvasSize();
+
+function launchConfetti() {
+  const palette = ['#ff6b9d', '#ffd6e7', '#ffd700', '#e040fb', '#ffffff'];
+  for (let i = 0; i < 85; i++) {
+    confettiList.push({
+      x: confettiCanvas.width * 0.5,
+      y: confettiCanvas.height * 0.45,
+      vx: (Math.random() - 0.5) * 18,
+      vy: (Math.random() - 0.75) * 18,
+      w: Math.random() * 8 + 5,
+      h: Math.random() * 5 + 3,
+      angle: Math.random() * 360,
+      spin: (Math.random() - 0.5) * 12,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      life: 1
+    });
+  }
+  if (!animationRunning) {
+    animationRunning = true;
+    renderConfettiFrame();
+  }
+}
+
+function renderConfettiFrame() {
+  confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  for (let i = confettiList.length - 1; i >= 0; i--) {
+    const item = confettiList[i];
+    item.x += item.vx;
+    item.y += item.vy;
+    item.vy += 0.45;
+    item.vx *= 0.98;
+    item.angle += item.spin;
+    item.life -= 0.015;
+
+    if (item.life <= 0) {
+      confettiList.splice(i, 1);
+      continue;
     }
 
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p, idx) => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.012;
-        ctx.globalAlpha = Math.max(0, p.alpha); ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-        if (p.alpha <= 0) particles.splice(idx, 1);
-      });
-      requestAnimationFrame(animateConfetti);
-    }
-    animateConfetti();
+    confettiCtx.save();
+    confettiCtx.globalAlpha = item.life;
+    confettiCtx.translate(item.x, item.y);
+    confettiCtx.rotate((item.angle * Math.PI) / 180);
+    confettiCtx.fillStyle = item.color;
+    confettiCtx.fillRect(-item.w / 2, -item.h / 2, item.w, item.h);
+    confettiCtx.restore();
+  }
+
+  if (confettiList.length > 0) {
+    requestAnimationFrame(renderConfettiFrame);
+  } else {
+    animationRunning = false;
+  }
+}
+
 
     // الموسيقى المدمجة الكاملة مع التكرار
     let audioCtx = null;
