@@ -670,6 +670,29 @@ function cleanSignature(imgId) {
 }
 cleanSignature('sig-light');
 cleanSignature('sig-princess');
+// تحسين نعومة القصاصات ومنع التعليق
+launchConfetti = function() {
+  if (confettiList.length > 60) confettiList.splice(0, confettiList.length - 30);
+  const palette = ['#ff6b9d', '#ffd6e7', '#ffd700', '#e040fb', '#ffffff'];
+  for (let i = 0; i < 45; i++) {
+    confettiList.push({
+      x: confettiCanvas.width * 0.5,
+      y: confettiCanvas.height * 0.45,
+      vx: (Math.random() - 0.5) * 16,
+      vy: (Math.random() - 0.75) * 16,
+      w: Math.random() * 7 + 4,
+      h: Math.random() * 4 + 3,
+      angle: Math.random() * 360,
+      spin: (Math.random() - 0.5) * 10,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      life: 1
+    });
+  }
+  if (!animationRunning) {
+    animationRunning = true;
+    renderConfettiFrame();
+  }
+};
 
   </script>
 </body>
