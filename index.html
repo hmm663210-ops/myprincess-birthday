@@ -270,7 +270,22 @@
     let devMode = false;
 
     const gifts = [
-    { date: "2026-12-08", label: "8 ديسمبر", title: "هدية بداية الرحلة 🐼✨", icon: "🎁", msg: "حبيبتي، هذا الصندوق بداية مفاجآتنا.. افتحي الرابط وشوفي ألبوم صورنا الحلوة 💜" },
+      { 
+      date: "2026-12-08", 
+      label: "8 ديسمبر", 
+      title: "مبرووك مزتييي 🎧💜", 
+      icon: "🎧", 
+      msg: `اول هديه هي حساب سبوتيفاي بريميوم لمده 3 اشهر ✨<br>
+      <span style="font-size: 0.88rem; color: #7c6ba8;">(صح هي صغيره لكن هي البدايه 🐼)</span><br>
+      <strong style="color: #ff4d8d; font-size: 1.1rem; display: inline-block; margin-top: 6px;">انحبببك 💜</strong>
+      <div style="background: #f6f0ff; border: 1.5px dashed #7c6ba8; border-radius: 15px; padding: 12px; margin-top: 14px; text-align: left; font-size: 0.9rem; direction: ltr;">
+        <div style="margin-bottom: 6px;"><b>📧 Email:</b> <span style="color:#7c6ba8;">hmm663210@gmail.com</span></div>
+        <div><b>🔑 Password:</b> <span id="sp-pass" style="color:#7c6ba8;">love.u.choi.mwah</span></div>
+      </div>`,
+      btnText: "افتحي البلاي ليست حقتك 🎶💜",
+      btnLink: "https://open.spotify.com/playlist/1E1rf5aUw9opb4xj3M9Zj6"
+    },
+
       { date: "2026-12-15", label: "15 ديسمبر", title: "ممموواححح 💋💜", icon: "💝", msg: "أنتِ أجمل نعمة في حياتي، وجودك يخلي كل أيامي أحلى 🐼🩷" },
       { date: "2027-01-01", label: "1 يناير", title: "سنة جديدة معك 🎆💜", icon: "✨", msg: "سنة جديدة تبدأ وأنتِ أميرتي وأغلى ما أملك في هذا الكون 👑💜" },
       { date: "2027-02-14", label: "14 فبراير", title: "أول عيد حب لنا 💗🧸", icon: "💖", msg: "كل يوم معك هو عيد، أحبك قد السماء والنجوم 💜✨" },
@@ -326,12 +341,21 @@
       document.getElementById("progressBar").style.width = percent + "%";
     }
 
-    function openGiftModal(gift, isUnlocked) {
+     function openGiftModal(gift, isUnlocked) {
       document.getElementById("modalIcon").innerText = isUnlocked ? gift.icon : "🔒";
+      const actionDiv = document.getElementById("modalAction");
+      actionDiv.innerHTML = "";
       
       if (isUnlocked) {
         document.getElementById("modalTitle").innerText = gift.title;
         document.getElementById("modalText").innerHTML = gift.msg;
+        
+        if (gift.btnLink) {
+          actionDiv.innerHTML = `
+            <a href="${gift.btnLink}" target="_blank" class="btn" style="margin-bottom: 8px;">${gift.btnText}</a>
+            <button class="btn" style="background: linear-gradient(45deg, #7c6ba8, #9d8bc7); font-size: 0.9rem; padding: 9px;" onclick="navigator.clipboard.writeText(document.getElementById('sp-pass').innerText); this.innerText='تم نسخ الباسوورد ✅'">نسخ الباسوورد 📋</button>
+          `;
+        }
         launchConfetti();
       } else {
         const now = new Date();
@@ -345,6 +369,7 @@
 
       document.getElementById("giftModal").style.display = "flex";
     }
+
 
     function closeModal() { document.getElementById("giftModal").style.display = "none"; }
 
